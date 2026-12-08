@@ -5,7 +5,9 @@ import 'package:ecommerce_app/data/auth/api/dio_client.dart';
 import 'package:ecommerce_app/data/auth/repositories/auth_repository_impl.dart';
 import 'package:ecommerce_app/domain/auth/repositories/auth_repository.dart';
 import 'package:ecommerce_app/domain/auth/usecases/login_usecase.dart';
+import 'package:ecommerce_app/domain/auth/usecases/register_usecase.dart';
 import 'package:ecommerce_app/features/ui/auth/login/feature/cubit/login_cubit.dart';
+import 'package:ecommerce_app/features/ui/auth/register/feature/cubit/register_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 /// The composition root for the auth feature: the only place the layers meet.
@@ -45,6 +47,12 @@ class AuthLocator {
         () => LoginUseCase(_getIt<AuthRepository>()),
       );
     }
+
+    if (!_getIt.isRegistered<RegisterUseCase>()) {
+      _getIt.registerLazySingleton<RegisterUseCase>(
+        () => RegisterUseCase(_getIt<AuthRepository>()),
+      );
+    }
   }
 
   static AuthRepository get authRepository {
@@ -57,6 +65,14 @@ class AuthLocator {
     return _getIt<LoginUseCase>();
   }
 
+  static RegisterUseCase get registerUseCase {
+    init();
+    return _getIt<RegisterUseCase>();
+  }
+
   /// A fresh cubit for each login screen.
   static LoginCubit createLoginCubit() => LoginCubit(loginUseCase);
+
+  /// A fresh cubit for each signup screen.
+  static RegisterCubit createRegisterCubit() => RegisterCubit(registerUseCase);
 }

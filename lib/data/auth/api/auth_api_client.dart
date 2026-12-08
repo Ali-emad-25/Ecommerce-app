@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:ecommerce_app/core/config/api_config.dart';
 import 'package:ecommerce_app/data/auth/models/login_request.dart';
 import 'package:ecommerce_app/data/auth/models/login_response.dart';
+import 'package:ecommerce_app/data/auth/models/register_request.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_api_client.g.dart';
@@ -17,4 +18,8 @@ abstract class AuthApiClient {
   /// POST /auth/signin
   @POST(ApiConfig.loginPath)
   Future<LoginResponse> login(@Body() LoginRequest request);
+
+  /// POST /auth/signup
+  @POST(ApiConfig.registerPath)
+  Future<LoginResponse> register(@Body() RegisterRequest request);
 }
