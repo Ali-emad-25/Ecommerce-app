@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:ecommerce_app/data/auth/api/auth_api_client.dart';
 import 'package:ecommerce_app/data/auth/models/login_request.dart';
 import 'package:ecommerce_app/data/auth/models/login_response.dart';
+import 'package:ecommerce_app/data/auth/models/register_request.dart';
 import 'package:ecommerce_app/data/auth/models/user_model.dart';
 import 'package:ecommerce_app/domain/auth/entities/auth_session.dart';
 import 'package:ecommerce_app/domain/auth/entities/user.dart';
@@ -26,6 +27,25 @@ class AuthRepositoryImpl implements AuthRepository {
   }) {
     return _guard(
       () => _api.login(LoginRequest(email: email, password: password)),
+    );
+  }
+
+  @override
+  Future<AuthResult<AuthSession>> register({
+    required String name,
+    required String email,
+    required String phone,
+    required String password,
+  }) {
+    return _guard(
+      () => _api.register(
+        RegisterRequest(
+          name: name,
+          email: email,
+          phone: phone,
+          password: password,
+        ),
+      ),
     );
   }
 

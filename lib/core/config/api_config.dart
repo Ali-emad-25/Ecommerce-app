@@ -8,6 +8,7 @@ class ApiConfig {
   static const String baseUrl = 'https://ecommerce.routemisr.com/api/v1';
 
   static const String loginPath = '/auth/signin';
+  static const String registerPath = '/auth/signup';
 
   static const Duration connectTimeout = Duration(seconds: 15);
   static const Duration receiveTimeout = Duration(seconds: 20);

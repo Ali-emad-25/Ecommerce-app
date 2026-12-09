@@ -10,4 +10,11 @@ abstract class AuthRepository {
     required String email,
     required String password,
   });
+
+  Future<AuthResult<AuthSession>> register({
+    required String name,
+    required String email,
+    required String phone,
+    required String password,
+  });
 }
