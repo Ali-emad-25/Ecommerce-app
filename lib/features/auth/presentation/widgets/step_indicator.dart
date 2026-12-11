@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 
 /// "01 · EMAIL / 02 · VERIFY" progress header of the reset-password flow.
 class StepIndicator extends StatelessWidget {
@@ -17,6 +16,8 @@ class StepIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Row(
       children: List.generate(labels.length, (i) {
         final reached = i <= currentStep;
@@ -30,15 +31,15 @@ class StepIndicator extends StatelessWidget {
                   duration: const Duration(milliseconds: 250),
                   height: 3,
                   decoration: BoxDecoration(
-                    color: reached ? AppColors.brandBlue : AppColors.authTabTrack,
+                    color: reached ? c.brand : c.tabTrack,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   '0${i + 1} · ${labels[i].toUpperCase()}',
-                  style: AppStyles.fieldLabel.copyWith(
-                    color: reached ? AppColors.brandBlue : AppColors.authTextMuted,
+                  style: c.labelStyle.copyWith(
+                    color: reached ? c.brand : c.textMuted,
                     fontWeight: reached ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),

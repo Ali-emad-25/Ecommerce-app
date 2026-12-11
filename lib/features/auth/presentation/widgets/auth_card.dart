@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
+import '../../../../core/theme/auth_colors.dart';
 
 class AuthCard extends StatelessWidget {
   const AuthCard({
@@ -14,13 +14,15 @@ class AuthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Container(
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: AppColors.whiteColor,
+        color: c.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.authBorder),
+        border: Border.all(color: c.border),
       ),
       child: child,
     );

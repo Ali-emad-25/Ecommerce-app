@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 import '../../../ui/widgets/custom_text_form_field.dart';
 
 /// Mono uppercase label + the shared [CustomTextFormField] styled for auth.
@@ -35,19 +34,26 @@ class AuthField extends StatelessWidget {
   /// Shown at the end of the label row (e.g. "Forgot password?").
   final Widget? trailingLabel;
 
-  static Widget icon(IconData data) =>
-      Icon(data, size: 20, color: AppColors.authTextMuted);
+  /// Leading icon that follows the current theme.
+  static Widget icon(IconData data) {
+    return Builder(
+      builder: (context) =>
+          Icon(data, size: 20, color: context.auth.textMuted),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label.toUpperCase(), style: AppStyles.fieldLabel),
-            if (trailingLabel != null) trailingLabel!,
+            Text(label.toUpperCase(), style: c.labelStyle),
+            ?trailingLabel,
           ],
         ),
         const SizedBox(height: 8),
@@ -57,15 +63,15 @@ class AuthField extends StatelessWidget {
           onChanged: onChanged,
           onFieldSubmitted: onFieldSubmitted,
           hintText: hint,
-          hintStyle: AppStyles.fieldHint,
-          textStyle: AppStyles.fieldInput,
+          hintStyle: c.hintStyle,
+          textStyle: c.inputStyle,
           prefixIcon: prefixIcon,
           isPassword: isPassword,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
-          filledColor: AppColors.authFieldFill,
+          filledColor: c.fieldFill,
           borderColor: Colors.transparent,
-          focusedBorderColor: AppColors.brandBlue,
+          focusedBorderColor: c.brand,
         ),
       ],
     );

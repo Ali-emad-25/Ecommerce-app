@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 
 class OrDivider extends StatelessWidget {
   const OrDivider({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.authBorder, height: 1)),
+        Expanded(child: Divider(color: c.border, height: 1)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text('OR', style: AppStyles.fieldLabel),
+          child: Text('OR', style: c.labelStyle),
         ),
-        const Expanded(child: Divider(color: AppColors.authBorder, height: 1)),
+        Expanded(child: Divider(color: c.border, height: 1)),
       ],
     );
   }

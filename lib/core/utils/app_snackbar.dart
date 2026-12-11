@@ -12,9 +12,13 @@ void showAppSnackBar(
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: Text(
+          message,
+          style: isError ? const TextStyle(color: Colors.white) : null,
+        ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isError ? AppColors.redColor : AppColors.authTextDark,
+        // null = the theme's default (works in light and dark)
+        backgroundColor: isError ? AppColors.redColor : null,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );

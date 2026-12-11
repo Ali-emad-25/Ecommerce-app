@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/theme/auth_colors.dart';
 import '../../../../core/utils/app_colors.dart';
 
 /// PRIME logo: a drawn "P" mark + wordmark. Replace the CustomPaint with
@@ -12,13 +13,15 @@ class PrimeLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
           width: height * 0.875,
           height: height,
-          child: CustomPaint(painter: _PrimeMarkPainter()),
+          child: CustomPaint(painter: _PrimeMarkPainter(stemColor: c.logoStem)),
         ),
         const SizedBox(width: 6),
         Text(
@@ -27,7 +30,7 @@ class PrimeLogo extends StatelessWidget {
             fontSize: 18,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.3,
-            color: AppColors.authTextDark,
+            color: c.textDark,
           ),
         ),
       ],
@@ -36,12 +39,16 @@ class PrimeLogo extends StatelessWidget {
 }
 
 class _PrimeMarkPainter extends CustomPainter {
+  _PrimeMarkPainter({required this.stemColor});
+
+  final Color stemColor;
+
   @override
   void paint(Canvas canvas, Size size) {
     // drawn on a 28 x 32 grid, then scaled to fit
     canvas.scale(size.width / 28, size.height / 32);
 
-    final navy = Paint()..color = AppColors.logoNavy;
+    final stem = Paint()..color = stemColor;
     final blue = Paint()..color = AppColors.brandBlue;
 
     // stem
@@ -52,7 +59,7 @@ class _PrimeMarkPainter extends CustomPainter {
         ..lineTo(10, 21)
         ..lineTo(2, 30)
         ..close(),
-      navy,
+      stem,
     );
 
     // bowl
@@ -79,5 +86,6 @@ class _PrimeMarkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _PrimeMarkPainter oldDelegate) =>
+      oldDelegate.stemColor != stemColor;
 }

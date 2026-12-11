@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/theme/auth_colors.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_snackbar.dart';
@@ -100,6 +101,7 @@ class _VerifyCodeViewState extends State<_VerifyCodeView> {
         }
       },
       builder: (context, state) {
+        final c = context.auth;
         final isLoading = state is ForgotPasswordLoading;
         final canResend = _secondsLeft <= 0 && !isLoading;
 
@@ -114,7 +116,7 @@ class _VerifyCodeViewState extends State<_VerifyCodeView> {
             children: [
               const StepIndicator(currentStep: 1),
               const SizedBox(height: 20),
-              Text('VERIFICATION CODE', style: AppStyles.fieldLabel),
+              Text('VERIFICATION CODE', style: c.labelStyle),
               const SizedBox(height: 10),
               OtpInput(onChanged: (v) => setState(() => _code = v)),
               const SizedBox(height: 20),
@@ -138,15 +140,13 @@ class _VerifyCodeViewState extends State<_VerifyCodeView> {
                 child: Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text("Didn't get the code? ", style: AppStyles.authSubtitle),
+                    Text("Didn't get the code? ", style: c.subtitleStyle),
                     GestureDetector(
                       onTap: canResend ? _resend : null,
                       child: Text(
                         _secondsLeft > 0 ? 'Resend in ${_secondsLeft}s' : 'Resend',
-                        style: AppStyles.authLink.copyWith(
-                          color: canResend
-                              ? AppColors.brandBlue
-                              : AppColors.authHint,
+                        style: c.linkStyle.copyWith(
+                          color: canResend ? c.brand : c.hint,
                         ),
                       ),
                     ),

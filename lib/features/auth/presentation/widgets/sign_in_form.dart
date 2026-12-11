@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/auth_colors.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_snackbar.dart';
@@ -10,6 +11,7 @@ import '../../../ui/widgets/custom_elevated_button.dart';
 import '../cubit/login/login_cubit.dart';
 import '../cubit/login/login_states.dart';
 import 'auth_field.dart';
+import 'auth_message_banner.dart';
 import 'google_button.dart';
 import 'or_divider.dart';
 
@@ -25,6 +27,8 @@ class _SignInFormState extends State<SignInForm> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  String? _errorMessage;
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -35,6 +39,8 @@ class _SignInFormState extends State<SignInForm> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _errorMessage = null);
 
     context.read<LoginCubit>().login(
           email: _emailController.text.trim(),
@@ -47,13 +53,10 @@ class _SignInFormState extends State<SignInForm> {
     return BlocConsumer<LoginCubit, LoginState>(
       listener: (context, state) {
         if (state is LoginSuccess) {
-          final name = state.user.name;
-          showAppSnackBar(
-            context,
-            name.isEmpty ? 'Signed in successfully' : 'Welcome back, $name!',
-          );
+          showAppSnackBar(context, 'Signed in successfully');
           Navigator.pushReplacementNamed(context, AppRoutes.homeRoute);
         } else if (state is LoginError) {
+          setState(() => _errorMessage = state.message);
           showAppSnackBar(context, state.message, isError: true);
         }
       },
@@ -89,9 +92,16 @@ class _SignInFormState extends State<SignInForm> {
                     context,
                     AppRoutes.forgotPasswordRoute,
                   ),
-                  child: Text('Forgot password?', style: AppStyles.authLink),
+                  child: Text(
+                    'Forgot password?',
+                    style: context.auth.linkStyle,
+                  ),
                 ),
               ),
+              if (_errorMessage != null) ...[
+                const SizedBox(height: 16),
+                AuthMessageBanner(message: _errorMessage!),
+              ],
               const SizedBox(height: 20),
               CustomElevatedButton(
                 text: 'Sign In',

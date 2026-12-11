@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/auth_colors.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_snackbar.dart';
@@ -10,6 +11,7 @@ import '../../../ui/widgets/custom_elevated_button.dart';
 import '../cubit/register/register_cubit.dart';
 import '../cubit/register/register_states.dart';
 import 'auth_field.dart';
+import 'auth_message_banner.dart';
 import 'google_button.dart';
 import 'or_divider.dart';
 import 'password_strength_bar.dart';
@@ -30,6 +32,8 @@ class _SignUpFormState extends State<SignUpForm> {
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
+  String? _errorMessage;
+
   @override
   void dispose() {
     _firstNameController.dispose();
@@ -44,6 +48,8 @@ class _SignUpFormState extends State<SignUpForm> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _errorMessage = null);
 
     // Route's API wants one `name` and an Egyptian number like 01001234567.
     final name =
@@ -61,14 +67,56 @@ class _SignUpFormState extends State<SignUpForm> {
         );
   }
 
+  Future<void> _showSuccessDialog(String name) async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: context.auth.card,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          icon: const Icon(
+            Icons.check_circle_rounded,
+            color: AppColors.greenColor,
+            size: 48,
+          ),
+          title: Text(
+            'Account created',
+            textAlign: TextAlign.center,
+            style: context.auth.titleStyle.copyWith(fontSize: 20),
+          ),
+          content: Text(
+            name.isEmpty
+                ? 'Welcome to PRIME! Your account is ready.'
+                : 'Welcome to PRIME, $name! Your account is ready.',
+            textAlign: TextAlign.center,
+            style: context.auth.subtitleStyle,
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text('Continue', style: context.auth.linkStyle),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, AppRoutes.homeRoute);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<RegisterCubit, RegisterState>(
       listener: (context, state) {
         if (state is RegisterSuccess) {
-          showAppSnackBar(context, 'Account created successfully');
-          Navigator.pushReplacementNamed(context, AppRoutes.homeRoute);
+          _showSuccessDialog(state.user.name);
         } else if (state is RegisterError) {
+          setState(() => _errorMessage = state.message);
           showAppSnackBar(context, state.message, isError: true);
         }
       },
@@ -128,10 +176,10 @@ class _SignUpFormState extends State<SignUpForm> {
                     widthFactor: 1,
                     child: Text(
                       '+20',
-                      style: AppStyles.fieldLabel.copyWith(
+                      style: context.auth.labelStyle.copyWith(
                         fontSize: 13,
                         letterSpacing: 0,
-                        color: AppColors.authTextDark,
+                        color: context.auth.textDark,
                       ),
                     ),
                   ),
@@ -164,6 +212,10 @@ class _SignUpFormState extends State<SignUpForm> {
                 onFieldSubmitted: (_) => _submit(),
                 prefixIcon: AuthField.icon(Icons.lock_outline_rounded),
               ),
+              if (_errorMessage != null) ...[
+                const SizedBox(height: 16),
+                AuthMessageBanner(message: _errorMessage!),
+              ],
               const SizedBox(height: 20),
               CustomElevatedButton(
                 text: 'Create Account',

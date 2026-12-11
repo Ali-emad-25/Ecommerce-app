@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 import '../../../ui/widgets/custom_elevated_button.dart';
 
 class GoogleButton extends StatelessWidget {
@@ -11,11 +10,13 @@ class GoogleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return CustomElevatedButton(
       text: 'Continue with Google',
       onPressed: onPressed,
-      backgroundColor: AppColors.authTabTrack,
-      textStyle: AppStyles.authButtonDark,
+      backgroundColor: c.tabTrack,
+      textStyle: c.buttonDarkStyle,
       width: double.infinity,
       height: 48,
       borderRadius: 14,

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 
 /// 6-digit code input: one invisible TextField drives N visual boxes, so
 /// paste, backspace and SMS autofill all work without juggling focus nodes.
@@ -42,6 +41,7 @@ class _OtpInputState extends State<OtpInput> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
     final code = _controller.text;
     final activeIndex =
         code.length < widget.length ? code.length : widget.length - 1;
@@ -57,16 +57,16 @@ class _OtpInputState extends State<OtpInput> {
               height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.authFieldFill,
+                color: c.fieldFill,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: isActive ? AppColors.brandBlue : Colors.transparent,
+                  color: isActive ? c.brand : Colors.transparent,
                   width: 1.5,
                 ),
               ),
               child: Text(
                 i < code.length ? code[i] : '',
-                style: AppStyles.otpDigit,
+                style: c.otpStyle,
               ),
             );
           }),

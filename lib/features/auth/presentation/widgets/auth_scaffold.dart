@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_styles.dart';
+import '../../../../core/theme/auth_colors.dart';
 import 'auth_card.dart';
+import 'auth_icon_button.dart';
 import 'prime_logo.dart';
 
 /// Shared page chrome for every auth screen: background, logo (+ optional
-/// back button), title, subtitle and the white card holding [child].
+/// back button), theme toggle, title, subtitle and the card holding [child].
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -25,8 +25,10 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.auth;
+
     return Scaffold(
-      backgroundColor: AppColors.authBackground,
+      backgroundColor: c.background,
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -42,13 +44,13 @@ class AuthScaffold extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: AppStyles.authTitle,
+                    style: c.titleStyle,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     subtitle,
                     textAlign: TextAlign.center,
-                    style: AppStyles.authSubtitle,
+                    style: c.subtitleStyle,
                   ),
                   const SizedBox(height: 22),
                   AuthCard(child: child),
@@ -69,39 +71,24 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (onBack == null) {
-      return const Padding(
-        padding: EdgeInsets.only(top: 8),
-        child: PrimeLogo(),
-      );
-    }
-
     return SizedBox(
       height: 44,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: GestureDetector(
-              onTap: onBack,
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: AppColors.whiteColor,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.authBorder),
-                ),
-                child: const Icon(
-                  Icons.arrow_back_rounded,
-                  size: 20,
-                  color: AppColors.authTextDark,
-                ),
+          if (onBack != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AuthIconButton(
+                icon: Icons.arrow_back_rounded,
+                onTap: onBack!,
               ),
             ),
-          ),
           const PrimeLogo(),
+          const Align(
+            alignment: Alignment.centerRight,
+            child: ThemeToggleButton(),
+          ),
         ],
       ),
     );
